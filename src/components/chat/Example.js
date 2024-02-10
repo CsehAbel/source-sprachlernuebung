@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { MessageBox, Input, Button } from 'react-chat-elements';
 import 'react-chat-elements/dist/main.css';
+import AudioRecorder from './AudioRecorder';
 
 // Simulated data
 const daten = {
@@ -30,7 +31,11 @@ function Example() {
     const [messages, setMessages] = useState([]);
     const [inputMessage, setInputMessage] = useState('');
     const [gespraechsverlauf, setGespraechsverlauf] = useState({});
-    const messagesEndRef = useRef(null);  // Reference to the end of the messages
+    const messagesEndRef = useRef(null);  // Reference to the end of the messages, used for scrolling to the bottom
+
+    const [remainingTime,setRemainingTime] = useState(30)
+    //handleReceived will put it to the queue, send will send the audio from the queue
+    const [audioQueue,setAudioQueue] = useState({})
 
     const scrollToBottom = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -60,18 +65,30 @@ function Example() {
 
     // Handle sending message (doctor's question)
     const onSend = () => {
-        if (inputMessage.trim()) {
-            const questionMessage = {
-                position: 'right',
-                type: 'text',
-                text: inputMessage,
-                date: new Date(),
-            };
+        // if (inputMessage.trim()) {
+        //     const questionMessage = {
+        //         position: 'right',
+        //         type: 'text',
+        //         text: inputMessage,
+        //         date: new Date(),
+        //     };
 
-            setMessages(prevMessages => [...prevMessages, questionMessage]);
-            fetchPatientResponse(inputMessage);
-            setInputMessage('');
-        }
+        //     setMessages(prevMessages => [...prevMessages, questionMessage]);
+        //     fetchPatientResponse(inputMessage);
+        //     setInputMessage('');
+        //}
+            let audioRecordings = audioQueue.map((msg,index)=>{
+                const audioMessage = {
+                    position: 'right',
+                    type: 'audio',
+                    data: {uri: URL.createObjectURL(msg)},
+                    date: new Date(),
+    
+                };
+                return audioMessage
+            })
+            
+            setMessages(prevMessages => [...prevMessages, ...audioRecordings]);
     };
 
     // Function to handle question and get a random answer
@@ -93,6 +110,36 @@ function Example() {
         return gewaehlteAntwort;
     };
 
+    // ToDo: this will replace frageStellen(frage)
+    const handleRecordingReceived = async (audioBlob) => {
+        // Fügen Sie die neue Audiodatei zur Queue hinzu
+        
+        const isSilent = await checkIfAudioIsSilent(audioBlob);
+        if (!isSilent) {
+            setAudioQueue(prevQueue => [...prevQueue,audioBlob])
+        }
+    }
+
+    // check later with pydub if the recording is silent, no words are spoken
+    // const checkIfAudioIsSilent = (audioBlob) => {
+    //     return false;
+    // }
+    const checkIfAudioIsSilent = async (audioBlob) => {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const buffer = await audioBlob.arrayBuffer();
+        const audioBuffer = await audioContext.decodeAudioData(buffer);
+    
+        let sum = 0;
+        const data = audioBuffer.getChannelData(0); // Nehmen Sie nur den ersten Kanal
+        for (let i = 0; i < data.length; i++) {
+            sum += Math.abs(data[i]);
+        }
+        const average = sum / data.length;
+        const threshold = 0.001; // Schwellenwert für Stille, kann angepasst werden
+    
+        return average < threshold;
+    };
+
     return (
         <div>
             <div style={{ height: '400px', overflow: 'auto' }}>
@@ -111,15 +158,21 @@ function Example() {
                 placeholder="Stellen Sie eine Frage..."
                 value={inputMessage}
                 onChange={e => setInputMessage(e.target.value)}
-                rightButtons={
+                rightButtons={[
                     <Button
                         color='white'
                         backgroundColor='black'
                         text='Senden'
                         onClick={onSend}
-                    />
+                    />,
+                    <AudioRecorder
+                        onAudioRecorded={handleRecordingReceived}
+                        remainingTime={remainingTime}
+                        setRemainingTime={setRemainingTime}
+                    />]
                 }
             />
+            <div>{remainingTime}</div>
         </div>
     );
 }
