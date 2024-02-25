@@ -7,8 +7,8 @@ const TabContainer = ({ sections }) => {
             {sections.map((section, index) => (
                 <Section
                     key={index}
-                    germanText={section.germanText}
-                    thaiText={section.thaiText}
+                    germanText={section.s}
+                    thaiText={section.t}
                     vocabulary={section.vocabulary}
                 />
             ))}
