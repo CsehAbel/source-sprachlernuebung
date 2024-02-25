@@ -33,9 +33,7 @@ const App = () => {
           <Nav.Link eventKey="tab5">Zertifikatsernuerungerinnerung</Nav.Link>
         </Nav.Item>
       </Nav>
-
-      {/*             {activeKey === 'tab1' && <TabContainer sections={sectionsCT} />}
-            {activeKey === 'tab2' && <TabContainer sections={sectionsLaparoskopie} />} */}
+      
       {activeKey === "tab3" && <Example />}
       {activeKey === "tab4" && (
         <TabContainer sections={sectionsBewerbungsgespraech} />

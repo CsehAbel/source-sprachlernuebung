@@ -1,14 +1,48 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './components/App';
-import reportWebVitals from './reportWebVitals';
-import 'bootstrap/dist/css/bootstrap.min.css';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import App from "./components/App";
+import reportWebVitals from "./reportWebVitals";
+import "bootstrap/dist/css/bootstrap.min.css";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+import {
+  createBrowserRouter,
+  RouterProvider,
+  Route,
+  Link,
+} from "react-router-dom";
+
+import Root from "./components/router-components/Root";
+import TabContainer from "./components/questionAnswer/section/TabContainer";
+import { sectionsBewerbungsgespraech } from "./components/questionAnswer/b_sectionData";
+import { sectionsZertifikatserneuerung } from "./components/questionAnswer/z_sectionData";
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Root />,
+    // Gibt es einen Weg, die Kinderobjekte innerhalb des elements zu packen, oder muss man hier die ganze Hierarchie angeben? 
+    // Es gibt noch ein Beispiel, was ineinander schachtelte Route-Objekte anzeigt, aber die Objekte dann sollten die grundlegenden Eigenschaften path, element, loader, action, lazy definieren und dann jedes element-Eigenschaft von dieser Routes, can contain a functional component that has a return method that renders HTML. Aber diese Route-Objekte können nicht in einer separaten Datei geschrieben werden. Und auch ist wichtig zu betonen, dass die element-Eigenschaften über keine Route-Kinder verfügen können. Die Kinderelemente müssen immer innerhalb eines Route-Objektes angegeben werden. 
+    children: [
+      {
+        path: "contact",
+        element: <TabContainer sections={sectionsBewerbungsgespraech}/>,
+      },
+      {
+        path: "dashboard",
+        element: <TabContainer sections={sectionsZertifikatserneuerung} />,
+        //define loader, in the element use useLoadedData() to access the return value
+        //loader:
+        //define action,lazy
+      },
+    ],
+  },
+]);
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </React.StrictMode>
 );
 
