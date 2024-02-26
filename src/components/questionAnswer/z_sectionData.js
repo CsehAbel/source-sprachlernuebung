@@ -117,6 +117,9 @@ const sectionsZertifikatserneuerung = [
     ],
     tags: ["Eingabefelder", "Werte", "Auslösung", "Argumente", "Methode"],
   },
+];
+
+const sectionsZ10e9A9f3 = [
   {
     s: "Ein Benachrichtigungsmodul, das Benutzern ermöglicht, sich für regelmäßige Updates zu einem bestimmten Thema anzumelden.",
     t: "Egy értesítési modul, amely lehetővé teszi a felhasználók számára, hogy rendszeres frissítéseket kapjanak egy meghatározott témában.",
@@ -348,4 +351,4 @@ const sectionsZertifikatserneuerung = [
     tags: ["Zeitfenster", "Kontinuität", "Informationen", "Benutzer"],
   },
 ];
-export { sectionsZertifikatserneuerung };
+export { sectionsZertifikatserneuerung, sectionsZ10e9A9f3 };

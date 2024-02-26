@@ -22,6 +22,15 @@ const Root = ({}) => {
         >
           Zertifikatserneuerung
         </NavLink>
+        |
+        <NavLink
+          to="Z10e9A9f3"
+          className={({ isActive, isPending }) =>
+            isPending ? "pending" : isActive ? "active" : ""
+          }
+        >
+          ZertifikatserneuerungerinnerungsAnwendungsfall
+        </NavLink>
       </nav>
       <Outlet />
     </div>
