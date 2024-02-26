@@ -1,28 +1,23 @@
 const sectionsZertifikatserneuerung = [
   {
-    s: "Das Feature bestand darin, ein Benachrichtigungsmodul zu erstellen so dass Nutzer die ein bestimmtes Benachrichtigungsmodul abonnieren, eine Erinnerung zugeschickt bekommen.",
-    t: "A funkció abból állt, hogy lehetővé tesszük az adminisztrátor számára, hogy egy értesítési modult hozzon létre, hogy a felhasználók, akik egy adott értesítési modulra feliratkoznak, emlékeztetőt kaphassanak.",
+    s: "Das Feature bestand darin, Administratoren zu ermöglichen, ein Benachrichtigungsmodul zu erstellen so dass Nutzer die ein bestimmtes Benachrichtigungsmodul abonnieren, eine Erinnerung zugeschickt bekommen.",
+    t: "A funkció abból állt, hogy az adminisztrátor számára lehetővé tegyük, hogy egy értesítési modult hozzon létre, hogy a felhasználók, akik egy adott értesítési modulra feliratkoznak, emlékeztetőt kaphassanak.",
     vocabulary: [
       { s: "Das Feature", t: "A funkció", pos: "article, noun" },
       {
-        s: "bestand darin,",
-        t: "abból állt,",
-        pos: "verb, preposition",
+        s: "Administratoren zu ermöglichen",
+        t: "az adminisztrátor számára lehetővé tegyük",
+        pos: "noun, verb",
       },
       {
         s: "ein Benachrichtigungsmodul zu erstellen",
-        t: "hogy egy értesítési modult hozzon létre",
+        t: "egy értesítési modult hozzon létre",
         pos: "article, noun, verb",
       },
       {
-        s: "so dass",
-        t: "hogy",
-        pos: "conjunction",
-      },
-      {
-        s: "Nutzer die ein bestimmtes Benachrichtigungsmodul abonnieren",
-        t: "a felhasználók, akik egy adott értesítési modulra feliratkoznak",
-        pos: "noun, article, adjective, noun, verb",
+        s: "so dass Nutzer die ein bestimmtes Benachrichtigungsmodul abonnieren",
+        t: "hogy a felhasználók, akik egy adott értesítési modulra feliratkoznak",
+        pos: "conjunction, noun, article, adjective, noun, verb",
       },
       {
         s: "eine Erinnerung zugeschickt bekommen",
@@ -32,11 +27,10 @@ const sectionsZertifikatserneuerung = [
     ],
     tags: [
       "Feature",
+      "Administrator",
       "Benachrichtigungsmodul",
-      "Erstellung",
       "Erinnerung",
       "Abonnement",
-      "Administrator",
     ],
   },
   {
@@ -125,26 +119,36 @@ const sectionsZertifikatserneuerung = [
   },
   {
     s: "Ein Benachrichtigungsmodul, das Benutzern ermöglicht, sich für regelmäßige Updates zu einem bestimmten Thema anzumelden.",
-    t: "Egy értesítési modul, amely lehetővé teszi a felhasználók számára, hogy rendszeresen frissítéseket kapjanak egy meghatározott témában.",
+    t: "Egy értesítési modul, amely lehetővé teszi a felhasználók számára, hogy rendszeres frissítéseket kapjanak egy meghatározott témában.",
     vocabulary: [
-      { s: "Benachrichtigungsmodul", t: "értesítési modul", pos: "noun" },
       {
-        s: "Benutzern ermöglicht",
-        t: "felhasználók számára lehetővé teszi",
-        pos: "noun, verb",
+        s: "Ein Benachrichtigungsmodul",
+        t: "Egy értesítési modul",
+        pos: "article, noun",
       },
       {
-        s: "sich für regelmäßige Updates anmelden",
-        t: "rendszerezesen frissítéseket kapjanak",
+        s: "das Benutzern ermöglicht",
+        t: "amely lehetővé teszi a felhasználók számára",
+        pos: "pronoun, noun, verb",
+      },
+      {
+        s: "sich für regelmäßige Updates anzumelden",
+        t: "hogy rendszeres frissítéseket kapjanak",
         pos: "pronoun, preposition, adjective, noun, verb",
       },
       {
-        s: "einem bestimmten Thema",
+        s: "zu einem bestimmten Thema",
         t: "egy meghatározott témában",
-        pos: "article, adjective, noun",
+        pos: "preposition, article, adjective, noun",
       },
     ],
-    tags: ["Benachrichtigungsmodul", "Anmeldung", "Updates", "Thema"],
+    tags: [
+      "Benachrichtigungsmodul",
+      "Benutzer",
+      "Updates",
+      "Anmeldung",
+      "Thema",
+    ],
   },
   {
     s: "Abonnierte Benutzer erhalten wöchentlich mittwochs E-Mail-Benachrichtigungen.",
@@ -174,8 +178,8 @@ const sectionsZertifikatserneuerung = [
     ],
   },
   {
-    s: "Die Benachrichtigungen betreffen Objekte, die in der Woche zwischen zwei Mittwochen abgefragt wurden und ein Ablaufdatum von weniger als einem Jahr in der Zukunft haben.",
-    t: "Az értesítések olyan objektumokra vonatkoznak, amelyeket a két szerda közötti héten kérdeztek le, és amelyeknek a lejárati ideje kevesebb, mint egy év a jövőben.",
+    s: "Die Benachrichtigungen betreffen Objekte, deren Verfallsdatum vor einem bestimmten Stichtag liegt, nämlich vor dem Abfragezeitpunkt plus 1 Jahr.",
+    t: "Az értesítések olyan objektumokra vonatkoznak, amelyek lejárati ideje egy bizonyos időn belül van, a lekérdezés időpontja plusz 1 év alatt van",
     vocabulary: [
       {
         s: "Die Benachrichtigungen",
@@ -188,17 +192,28 @@ const sectionsZertifikatserneuerung = [
         pos: "verb, noun",
       },
       {
-        s: "in der Woche zwischen zwei Mittwochen",
-        t: "a két szerda közötti héten",
-        pos: "preposition, article, noun, preposition, noun",
+        s: "deren Verfallsdatum",
+        t: "amelyek lejárati ideje",
+        pos: "pronoun, noun",
       },
       {
-        s: "Ablaufdatum von weniger als einem Jahr",
-        t: "lejárati idő kevesebb, mint egy év",
-        pos: "noun, preposition, adjective, article, noun",
+        s: "vor einem bestimmten Stichtag liegt",
+        t: "egy bizonyos időn belül van",
+        pos: "preposition, article, adjective, noun, verb",
+      },
+      {
+        s: "vor dem Abfragezeitpunkt plus 1 Jahr",
+        t: "a lekérdezés időpontja plusz 1 év alatt van",
+        pos: "preposition, article, noun, conjunction, noun",
       },
     ],
-    tags: ["Benachrichtigungen", "Objekte", "Relevanzzeitraum", "Ablaufdatum"],
+    tags: [
+      "Benachrichtigungen",
+      "Objekte",
+      "Verfallsdatum",
+      "Stichtag",
+      "Abfragezeitpunkt",
+    ],
   },
   {
     s: "Jede Benachrichtigung enthält nur Objekte, die seit der letzten Abfrage neu hinzugekommen sind.",
@@ -228,23 +243,27 @@ const sectionsZertifikatserneuerung = [
     tags: ["Benachrichtigung", "Ausschluss", "wiederholte Objekte", "Abfrage"],
   },
   {
-    s: "Das Zeitintervall für die Abfrage neuer Objekte wird bei jeder Ausführung des Moduls angepasst.",
-    t: "Az új objektumok lekérdezésének időintervalluma minden modul futtatásakor módosul.",
+    s: "Bei jeder Ausführung des Moduls wird das Zeitintervall für die neuen Abfragen im Vorfeld immer angepasst.",
+    t: "A modul minden futtatásakor az új lekérdezések időintervalluma mindig előzetesen kiigazításra kerül.",
     vocabulary: [
-      { s: "Das Zeitintervall", t: "Az időintervallum", pos: "article, noun" },
       {
-        s: "für die Abfrage neuer Objekte",
-        t: "az új objektumok lekérdezésének",
+        s: "Bei jeder Ausführung des Moduls",
+        t: "A modul minden futtatásakor",
+        pos: "preposition, article, noun, preposition, noun",
+      },
+      {
+        s: "wird das Zeitintervall angepasst",
+        t: "az időintervallum kiigazításra kerül",
+        pos: "verb, article, noun, verb",
+      },
+      {
+        s: "für die neuen Abfragen",
+        t: "az új lekérdezések",
         pos: "preposition, article, adjective, noun",
       },
-      { s: "wird angepasst", t: "módosul", pos: "verb" },
-      {
-        s: "bei jeder Ausführung des Moduls",
-        t: "minden modul futtatásakor",
-        pos: "preposition, article, noun, article, noun",
-      },
+      { s: "im Vorfeld", t: "előzetesen", pos: "adverb" },
     ],
-    tags: ["Zeitintervall", "Anpassung", "Abfrage", "Modul"],
+    tags: ["Ausführung", "Modul", "Zeitintervall", "Abfragen", "Anpassung"],
   },
   {
     s: "Der Zeitpunkt der letzten Ausführung wird gespeichert, um das Zeitfenster für die nächste Benachrichtigung zu bestimmen.",
@@ -270,13 +289,13 @@ const sectionsZertifikatserneuerung = [
     tags: ["Speicherung", "Ausführungszeit", "Zeitfenster", "Benachrichtigung"],
   },
   {
-    s: "Das Abfragezeitfenster verschiebt sich bei jeder Ausführung. Die linke Kante des Zeitfensters basiert auf der Zeit der letzten Ausführung, während die rechte Kante dem Zeitpunkt der aktuellen Ausführung plus Vorlaufzeit entspricht.",
+    s: "Das Zeitfenster der Abfrage verschiebt sich bei jeder Ausführung. Die linke Kante des Zeitfensters basiert auf der Zeit der letzten Ausführung, während die rechte Kante dem Zeitpunkt der aktuellen Ausführung plus Vorlaufzeit entspricht.",
     t: "A lekérdezési időablak minden végrehajtásnál eltolódik. Az időablak bal oldala az utolsó végrehajtás idején alapul, míg a jobb oldala a jelenlegi végrehajtás időpontjának plusz az előkészítési időnek felel meg.",
     vocabulary: [
       {
-        s: "Das Abfragezeitfenster",
+        s: "Das Zeitfenster der Abfrage",
         t: "A lekérdezési időablak",
-        pos: "article, noun",
+        pos: "article, noun, preposition",
       },
       { s: "verschiebt sich", t: "eltolódik", pos: "verb" },
       {
@@ -289,18 +308,24 @@ const sectionsZertifikatserneuerung = [
         t: "Az időablak bal oldala",
         pos: "article, adjective, noun, article, noun",
       },
+      { s: "basierend auf", t: "alapul", pos: "preposition" },
       {
         s: "die rechte Kante",
         t: "a jobb oldala",
         pos: "article, adjective, noun",
       },
       { s: "entspricht", t: "felel meg", pos: "verb" },
+      {
+        s: "der aktuellen Ausführung plus Vorlaufzeit",
+        t: "a jelenlegi végrehajtás időpontjának plusz az előkészítési idő",
+        pos: "article, adjective, noun, conjunction, noun",
+      },
     ],
-    tags: ["Abfragezeitfenster", "Verschiebung", "Ausführung", "Zeitfenster"],
+    tags: ["Zeitfenster", "Verschiebung", "Ausführung", "Kanten"],
   },
   {
-    s: "Die linke Kante des aktuellen Zeitfensters ist identisch mit der rechten Kante des vorherigen Zeitfensters. Dies stellt sicher, dass Benutzer aktuelle und relevante Informationen ohne Wiederholungen erhalten.",
-    t: "Az aktuális időablak bal oldala megegyezik az előző időablak jobb oldalával. Ez biztosítja, hogy a felhasználók aktuális és releváns információkat kapjanak ismétlések nélkül.",
+    s: "Die linke Kante des aktuellen Zeitfensters (das Zeitfenster der aktuellen Ausführung) ist identisch mit der rechten Kante des letzten Zeitfensters (Zeitfenster der vorherigen Abfrage). Dies stellt sicher, dass Benutzer aktuelle und relevante Informationen ohne Wiederholungen erhalten.",
+    t: "Az aktuális időablak bal oldala (a jelenlegi végrehajtás időablaka) megegyezik az előző időablak jobb oldalával (az előző lekérdezés időablakával). Ez biztosítja, hogy a felhasználók aktuális és releváns információkat kapjanak ismétlések nélkül.",
     vocabulary: [
       {
         s: "Die linke Kante des aktuellen Zeitfensters",
@@ -309,7 +334,7 @@ const sectionsZertifikatserneuerung = [
       },
       { s: "ist identisch mit", t: "megegyezik", pos: "verb, preposition" },
       {
-        s: "der rechten Kante des vorherigen Zeitfensters",
+        s: "der rechten Kante des letzten Zeitfensters",
         t: "az előző időablak jobb oldalával",
         pos: "article, adjective, noun, article, adjective, noun",
       },
