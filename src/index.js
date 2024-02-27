@@ -29,18 +29,20 @@ const router = createBrowserRouter([
     children: [
       {
         path: "contact",
-        element: <TabContainer sections={sectionsBewerbungsgespraech} />,
+        element: <TabContainer id="1" sections={sectionsBewerbungsgespraech} />,
       },
       {
         path: "dashboard",
-        element: <TabContainer sections={sectionsZertifikatserneuerung} />,
+        element: (
+          <TabContainer id="2" sections={sectionsZertifikatserneuerung} />
+        ),
         //define loader, in the element use useLoadedData() to access the return value
         //loader:
         //define action,lazy
       },
       {
         path: "Z10e9A9f3",
-        element: <TabContainer sections={sectionsZ10e9A9f3} />,
+        element: <TabContainer id="3" sections={sectionsZ10e9A9f3} />,
         //define loader, in the element use useLoadedData() to access the return value
         //loader:
         //define action,lazy

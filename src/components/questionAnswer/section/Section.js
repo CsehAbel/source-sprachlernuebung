@@ -22,30 +22,36 @@ function Section ({ id,germanText, thaiText, vocabulary }) {
     };
 
     return (
-        <Card>
-            <p className="germanText">{germanText}</p>
-            <p className="foreignText">{thaiText}</p>
-            <hr />
-            <div className="cardVocabulary">
-            {vocabulary.map((vocab, index) => (
-                <CollapseButton key={index}
-                                vocab={vocab}
-                                index={index} 
-                />
-            ))}
-            </div>
-            <input
-                type="text"
-                value={userInput}
-                onChange={handleInputChange}
-                className="form-control"
-                placeholder="Trage hier deine Antwort ein"
+      <Card>
+        <p className="germanText">{germanText}</p>
+        <p className="foreignText">{thaiText}</p>
+        <hr />
+        <div className="cardVocabulary">
+          {vocabulary.map((vocab, index) => (
+            // Der Key wird angepasst, um über verschiedene Sections hinwegeindeutig zu sein.
+            // Die Verwendung von `${id}-${index}` stellt sicher, dass jeder Key
+            // in der Liste einzigartig ist, selbst wenn dieselben Indexwerte in verschiedenen
+            // Sections verwendet werden.Dies ist wichtig für die korrekte Verwaltung
+            // des Zustands und Verhalten der Liste durch React.
+            <CollapseButton
+              key={`${id}-${index}`}
+              vocab={vocab}
+              index={`${id}-${index}`}
             />
-            <button onClick={compareTexts}>
-                Vergleichen
-            </button>
-            {showResult && <ComparisonResult userInput={userInput} germanText={germanText} />}
-        </Card>
+          ))}
+        </div>
+        <input
+          type="text"
+          value={userInput}
+          onChange={handleInputChange}
+          className="form-control"
+          placeholder="Trage hier deine Antwort ein"
+        />
+        <button onClick={compareTexts}>Vergleichen</button>
+        {showResult && (
+          <ComparisonResult userInput={userInput} germanText={germanText} />
+        )}
+      </Card>
     );
 };
 
