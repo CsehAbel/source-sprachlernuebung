@@ -1,7 +1,7 @@
 import "./App.css";
 import React, { useState } from "react";
 import { Nav } from "react-bootstrap";
-import TabContainer from "./questionAnswer/section/TabContainer";
+import TabContainer from "./questionAnswer/section/TabContainer.tsx";
 /* import {sectionsLaparoskopie,sectionsCT} from './questionAnswer/sectionData'; */
 import { sectionsBewerbungsgespraech } from "./questionAnswer/b_sectionData";
 import { sectionsZertifikatserneuerung } from "./questionAnswer/z_sectionData";
@@ -33,7 +33,7 @@ const App = () => {
           <Nav.Link eventKey="tab5">Zertifikatsernuerungerinnerung</Nav.Link>
         </Nav.Item>
       </Nav>
-      
+
       {activeKey === "tab3" && <Example />}
       {activeKey === "tab4" && (
         <TabContainer sections={sectionsBewerbungsgespraech} />

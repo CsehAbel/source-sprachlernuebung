@@ -1,6 +1,6 @@
 const sectionsZertifikatserneuerung = [
   {
-    s: "Das Feature bestand darin, Administratoren zu ermöglichen, ein Benachrichtigungsmodul zu erstellen so dass Nutzer die ein bestimmtes Benachrichtigungsmodul abonnieren, eine Erinnerung zugeschickt bekommen.",
+    s: "Das Feature bestand darin, Administratoren zu ermöglichen, ein Benachrichtigungsmodul zu erstellen, sodass Nutzer, die ein bestimmtes Benachrichtigungsmodul abonnieren, eine Erinnerung zugeschickt bekommen.",
     t: "A funkció abból állt, hogy az adminisztrátor számára lehetővé tegyük, hogy egy értesítési modult hozzon létre, hogy a felhasználók, akik egy adott értesítési modulra feliratkoznak, emlékeztetőt kaphassanak.",
     vocabulary: [
       { s: "Das Feature", t: "A funkció", pos: "article, noun" },
@@ -15,7 +15,7 @@ const sectionsZertifikatserneuerung = [
         pos: "article, noun, verb",
       },
       {
-        s: "so dass Nutzer die ein bestimmtes Benachrichtigungsmodul abonnieren",
+        s: "sodass Nutzer die ein bestimmtes Benachrichtigungsmodul abonnieren",
         t: "hogy a felhasználók, akik egy adott értesítési modulra feliratkoznak",
         pos: "conjunction, noun, article, adjective, noun, verb",
       },
@@ -92,7 +92,7 @@ const sectionsZertifikatserneuerung = [
     ],
   },
   {
-    s: "Aus den Eingabefeldern gewonnenen Werte werden bei jeder Auslösung als Argumente an die verknüpfte Methode übergeben.",
+    s: "Aus den Eingabefeldern gewonnene Werte werden bei jeder Auslösung als Argumente an die verknüpfte Methode übergeben.",
     t: "A beviteli mezőkből származó értékek minden aktiváláskor argumentumként kerülnek átadásra a kapcsolódó módszernek.",
     vocabulary: [
       {
@@ -100,7 +100,7 @@ const sectionsZertifikatserneuerung = [
         t: "A beviteli mezőkből",
         pos: "preposition, noun",
       },
-      { s: "gewonnenen Werte", t: "származó értékek", pos: "verb, noun" },
+      { s: "gewonnene Werte", t: "származó értékek", pos: "verb, noun" },
       { s: "werden", t: "kerülnek", pos: "verb" },
       {
         s: "bei jeder Auslösung",
@@ -269,8 +269,8 @@ const sectionsZ10e9A9f3 = [
     tags: ["Ausführung", "Modul", "Zeitintervall", "Abfragen", "Anpassung"],
   },
   {
-    s: "Der Zeitpunkt der letzten Ausführung wird gespeichert, um das Zeitfenster für die nächste Benachrichtigung zu bestimmen.",
-    t: "Az utolsó végrehajtás időpontja mentésre kerül, hogy meghatározza a következő értesítés időablakát.",
+    s: "Der Zeitpunkt der letzten Ausführung wird gespeichert, um das Zeitfenster für die nächste Abfrage zu bestimmen.",
+    t: "Az utolsó végrehajtás időpontja mentésre kerül, hogy meghatározza a következő lekérdezés időablakát.",
     vocabulary: [
       {
         s: "Der Zeitpunkt der letzten Ausführung",
@@ -284,15 +284,15 @@ const sectionsZ10e9A9f3 = [
         pos: "conjunction, article, noun, verb",
       },
       {
-        s: "für die nächste Benachrichtigung",
-        t: "a következő értesítés",
+        s: "für die nächste Abfrage",
+        t: "a következő lekérdezés",
         pos: "preposition, article, adjective, noun",
       },
     ],
-    tags: ["Speicherung", "Ausführungszeit", "Zeitfenster", "Benachrichtigung"],
+    tags: ["Speicherung", "Ausführungszeit", "Zeitfenster", "Abfrage"],
   },
   {
-    s: "Das Zeitfenster der Abfrage verschiebt sich bei jeder Ausführung. Die linke Kante des Zeitfensters basiert auf der Zeit der letzten Ausführung, während die rechte Kante dem Zeitpunkt der aktuellen Ausführung plus Vorlaufzeit entspricht.",
+    s: "Das Zeitfenster der Abfrage verschiebt sich bei jeder Ausführung. Die linke Kante des Zeitfensters basiert auf der Zeit der letzten Ausführung, während die rechte Kante entspricht dem Zeitpunkt der aktuellen Ausführung plus Vorlaufzeit.",
     t: "A lekérdezési időablak minden végrehajtásnál eltolódik. Az időablak bal oldala az utolsó végrehajtás idején alapul, míg a jobb oldala a jelenlegi végrehajtás időpontjának plusz az előkészítési időnek felel meg.",
     vocabulary: [
       {

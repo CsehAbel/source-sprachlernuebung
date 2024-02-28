@@ -13,7 +13,7 @@ import {
 } from "react-router-dom";
 
 import Root from "./components/router-components/Root";
-import TabContainer from "./components/questionAnswer/section/TabContainer";
+import TabContainer from "./components/questionAnswer/section/TabContainer.tsx";
 import { sectionsBewerbungsgespraech } from "./components/questionAnswer/b_sectionData";
 import {
   sectionsZertifikatserneuerung,
