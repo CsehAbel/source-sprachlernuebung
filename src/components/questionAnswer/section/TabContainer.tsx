@@ -1,9 +1,15 @@
 import React from "react";
 import Section from "./Section";
-import { SentenceObject, VocabularyItem, PosTag } from "../types.ts"
+import { SentenceObject, VocabularyItem} from "../types"
 import { useState } from "react";
 
-const TabContainer = ({ id, sections }) => {
+interface TabContainerProps {
+  id: number;
+  sections: SentenceObject[];
+}
+
+
+const TabContainer = ({ id, sections } : TabContainerProps) => {
   //switch what is displayed inside the Card inside Section, switch from targetLanguage to keywords and back
   const [hintSwitch, setHintSwitch] = useState(true);
   
@@ -18,19 +24,19 @@ const TabContainer = ({ id, sections }) => {
         && Array.isArray(obj.vocabulary) 
         && obj.vocabulary.every(isVocabularyItem)
         && Array.isArray(obj.tags)
-        && obj.tags.every(tag => typeof tag === 'string');
+        && obj.tags.every((tag: any) => typeof tag === 'string');
   }
 
   return (
     <div id="content-container">
-      {sections.map((section, index) => {
+      {sections.map((section:SentenceObject, index) => {
         if (isSentenceObject(section)) {
           return (
             <Section
               key={`${id}-${index}`}
               id={`${id}-${index}`}
-              germanText={section.s}
-              thaiText={section.t}
+              s={section.s}
+              t={section.t}
               vocabulary={section.vocabulary}
               tags={section.tags}
               hintSwitch={hintSwitch}
@@ -38,7 +44,7 @@ const TabContainer = ({ id, sections }) => {
             />
           );
         } else {
-          throw TypeError(`${section.s}Section doesn't conform to the interface in type.ts`)
+          throw TypeError(`${JSON.stringify(section)}Section doesn't conform to the interface in type.ts`)
         }
         
       })}

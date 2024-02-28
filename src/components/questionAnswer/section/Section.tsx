@@ -1,18 +1,31 @@
-import React from "react";
+import React, { Dispatch, SetStateAction } from "react";
 import { useState } from "react";
-import CollapseButton from "./CollapseButton";
+import CollapseButton from "./CollapseButton"
 import "./CollapseButton.css";
 import { Card } from "react-bootstrap";
 import "./Section.css";
-import ComparisonResult from "./ComparisonResult";
+import ComparisonResult from "./ComparisonResult"
 import Tags from "./Tags";
-import Button from "react-bootstrap/Button";
+import {SentenceObject } from "../types";
 
-function Section({ id, germanText, thaiText, vocabulary, tags,hintSwitch, setHintSwitch }) {
+// Definition des Interfaces für die Props der Section-Komponente
+interface SectionProps extends SentenceObject {
+  id: string; // Angenommen, id ist vom Typ string
+  hintSwitch: boolean;
+  setHintSwitch: Dispatch<SetStateAction<boolean>>;
+}
+
+interface HintProps {
+  hintSwitch: boolean;
+  t: string;
+  tags: string[];
+}
+
+function Section({ id, s, t, vocabulary, tags, hintSwitch, setHintSwitch } : SectionProps) {
   const [userInput, setUserInput] = React.useState("");
   const [showResult, setShowResult] = useState(false);
 
-  const handleInputChange = (event) => {
+  const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setUserInput(event.target.value);
     // Reset showResult if the input changes
     setShowResult(false);
@@ -23,9 +36,9 @@ function Section({ id, germanText, thaiText, vocabulary, tags,hintSwitch, setHin
     setShowResult(true);
   };
 
-  function Hint({ hintSwitch, foreignText, tags }) {
+  function Hint({ hintSwitch, t, tags } : HintProps) {
     if (hintSwitch) {
-      return <p className="foreignText">{foreignText}</p>;
+      return <p className="foreignText">{t}</p>;
     } else {
       return <Tags tags={tags} />;
     }
@@ -36,7 +49,7 @@ function Section({ id, germanText, thaiText, vocabulary, tags,hintSwitch, setHin
       <Card style={{ flexGrow: 1 }}>
         <div className="hint">
           <button onClick={() => setHintSwitch(!hintSwitch)}>⇆</button>
-          <Hint hintSwitch={hintSwitch} foreignText={thaiText} tags={tags} />
+          <Hint hintSwitch={hintSwitch} t={t} tags={tags} />
         </div>
         <hr />
         <div></div>
@@ -63,7 +76,7 @@ function Section({ id, germanText, thaiText, vocabulary, tags,hintSwitch, setHin
         />
         <button onClick={compareTexts}>Vergleichen</button>
         {showResult && (
-          <ComparisonResult userInput={userInput} germanText={germanText} />
+          <ComparisonResult userInput={userInput} germanText={s} />
         )}
       </Card>
     </div>

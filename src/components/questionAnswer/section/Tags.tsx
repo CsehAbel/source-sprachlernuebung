@@ -1,7 +1,10 @@
-import { Button } from "react-bootstrap";
 import React from "react";
 
-const Tags = ({ tags }) => {
+interface TagsProps{
+  tags: string[];
+}
+
+const Tags = ({ tags } : TagsProps) => {
   return (
     <div
       style={{

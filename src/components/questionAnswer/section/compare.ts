@@ -1,7 +1,7 @@
-export function compare(str1, str2) {
+export function compare(str1:string, str2:string) {
     // Split the strings into arrays of words
-    const words1 = str1.split(/\s+/);
-    const words2 = str2.split(/\s+/);
+    const words1 = str1.split(/\s+/)
+    const words2 = str2.split(/\s+/)
   
     // Initialize the results array with 0s
     const matches = new Array(words1.length).fill(0);

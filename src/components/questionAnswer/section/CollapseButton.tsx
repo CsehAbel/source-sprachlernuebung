@@ -3,10 +3,17 @@ import { useEffect } from 'react';
 import { useRef } from 'react';
 import Button from 'react-bootstrap/Button';
 import Collapse from 'react-bootstrap/Collapse';
+import { VocabularyItem } from '../types';
+import React from 'react';
 
-function CollapseButton ({ vocab,index }) {
+interface CollapseButtonProps{
+    vocab: VocabularyItem;
+    index: string;
+}
+
+function CollapseButton ({ vocab,index }:CollapseButtonProps) {
     const [open, setOpen] = useState(false);
-    const buttonRef = useRef(null);
+    const buttonRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
         if (buttonRef.current) {

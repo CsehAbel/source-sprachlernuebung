@@ -31,6 +31,33 @@ const Root = ({}) => {
         >
           ZertifikatserneuerungerinnerungsAnwendungsfall
         </NavLink>
+        |
+        <NavLink
+          to="sectionT_1"
+          className={({ isActive, isPending }) =>
+            isPending ? "pending" : isActive ? "active" : ""
+          }
+        >
+          sectionT_1
+        </NavLink>
+        |
+        <NavLink
+          to="sectionT_2"
+          className={({ isActive, isPending }) =>
+            isPending ? "pending" : isActive ? "active" : ""
+          }
+        >
+          sectionT_2
+        </NavLink>
+        |
+        <NavLink
+          to="sectionT_3"
+          className={({ isActive, isPending }) =>
+            isPending ? "pending" : isActive ? "active" : ""
+          }
+        >
+          sectionT_3
+        </NavLink>
       </nav>
       <Outlet />
     </div>

@@ -1,16 +1,11 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
-import App from "./components/App";
+import "./components/App.css"; //durch das Importieren wird es auch angewendet
 import reportWebVitals from "./reportWebVitals";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-import {
-  createBrowserRouter,
-  RouterProvider,
-  Route,
-  Link,
-} from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import Root from "./components/router-components/Root";
 import TabContainer from "./components/questionAnswer/section/TabContainer.tsx";
@@ -19,6 +14,11 @@ import {
   sectionsZertifikatserneuerung,
   sectionsZ10e9A9f3,
 } from "./components/questionAnswer/z_sectionData";
+import {
+  sectionT_1,
+  sectionT_2,
+  sectionT_3,
+} from "./components/questionAnswer/t_sectionData";
 
 const router = createBrowserRouter([
   {
@@ -43,6 +43,27 @@ const router = createBrowserRouter([
       {
         path: "Z10e9A9f3",
         element: <TabContainer id="3" sections={sectionsZ10e9A9f3} />,
+        //define loader, in the element use useLoadedData() to access the return value
+        //loader:
+        //define action,lazy
+      },
+      {
+        path: "sectionT_1",
+        element: <TabContainer id="4" sections={sectionT_1} />,
+        //define loader, in the element use useLoadedData() to access the return value
+        //loader:
+        //define action,lazy
+      },
+      {
+        path: "sectionT_2",
+        element: <TabContainer id="5" sections={sectionT_2} />,
+        //define loader, in the element use useLoadedData() to access the return value
+        //loader:
+        //define action,lazy
+      },
+      {
+        path: "sectionT_3",
+        element: <TabContainer id="6" sections={sectionT_3} />,
         //define loader, in the element use useLoadedData() to access the return value
         //loader:
         //define action,lazy

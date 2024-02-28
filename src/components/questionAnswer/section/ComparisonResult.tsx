@@ -1,7 +1,12 @@
 import React from "react";
-import { compare } from "./compare";
+import { compare } from "./compare"
 
-const ComparisonResult = ({ userInput, germanText }) => {
+interface ComparisonResultProps{
+  userInput: string;
+  germanText: string;
+}
+
+const ComparisonResult = ({ userInput, germanText }: ComparisonResultProps) => {
   function renderComparison() {
     const matches = compare(germanText, userInput);
     const words = germanText.split(/\s+/);
