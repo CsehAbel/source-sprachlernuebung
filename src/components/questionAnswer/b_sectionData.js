@@ -4,26 +4,28 @@ const sectionsBewerbungsgespraech = [
     t: "Amikor kezdtem a cégnél, a mentorom még szülesi szabadsagon volt.",
     vocabulary: [
       { s: "Als", t: "Amikor", pos: "conjunction" },
+      { s: "ich", t: "kezdtem", pos: "pronoun" },
       {
         s: "in der Firma",
-        t: "cégnél",
-        pos: "preposition, article, noun", //pos of the s expression
+        t: "a cégnél",
+        pos: "preposition, article, noun",
       },
       { s: "anfing", t: "kezdtem", pos: "verb" },
       { s: "befand sich", t: "volt", pos: "verb" },
       {
         s: "mein Mentor",
         t: "a mentorom",
-        pos: "possessive pronoun, noun", //pos of the s expression
+        pos: "possessive pronoun, noun",
       },
       {
         s: "in Elternzeit",
-        t: "szülési szabadságon",
+        t: "szülesi szabadsagon",
         pos: "preposition, noun",
       },
     ],
-    tags: ["Mentor", "Elternzeit", "Abwesenheit", "familiäre Verpflichtungen"],
+    tags: ["Firma", "Anfang", "Mentor", "Elternzeit"],
   },
+
   {
     s: "Mein Mentor kam schon zurück aus seiner Elternzeit, aber er war oft aufgrund familiärer Verpflichtungen abwesend.",
     t: "A mentorom már visszajött a szülési szabadságáról, de gyakran távol volt családi kötelezettségek miatt.",
