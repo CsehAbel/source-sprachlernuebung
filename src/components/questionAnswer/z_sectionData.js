@@ -85,8 +85,7 @@ const sectionsZertifikatserneuerung = [
       { s: "auszufüllen", t: "töltse ki", pos: "verb" },
     ],
     tags: [
-      "Benachrichtigungskonfiguration",
-      "Benutzer",
+      "Anlegen",
       "Benachrichtigungsthema",
       "Eingabefelder",
     ],
@@ -119,7 +118,7 @@ const sectionsZertifikatserneuerung = [
   },
 ];
 
-const sectionsZ10e9A9f3 = [
+const sectionsZertifikatAnwendungsfall = [
   {
     s: "Ein Benachrichtigungsmodul, das Benutzern ermöglicht, sich für regelmäßige Updates zu einem bestimmten Thema anzumelden.",
     t: "Egy értesítési modul, amely lehetővé teszi a felhasználók számára, hogy rendszeres frissítéseket kapjanak egy meghatározott témában.",
@@ -351,4 +350,4 @@ const sectionsZ10e9A9f3 = [
     tags: ["Zeitfenster", "Kontinuität", "Informationen", "Benutzer"],
   },
 ];
-export { sectionsZertifikatserneuerung, sectionsZ10e9A9f3 };
+export { sectionsZertifikatserneuerung, sectionsZertifikatAnwendungsfall };

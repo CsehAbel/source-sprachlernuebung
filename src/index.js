@@ -12,7 +12,7 @@ import TabContainer from "./components/questionAnswer/section/TabContainer.tsx";
 import { sectionsBewerbungsgespraech } from "./components/questionAnswer/b_sectionData";
 import {
   sectionsZertifikatserneuerung,
-  sectionsZ10e9A9f3,
+  sectionsZertifikatAnwendungsfall,
 } from "./components/questionAnswer/z_sectionData";
 import {
   sectionT_1,
@@ -42,7 +42,7 @@ const router = createBrowserRouter([
       },
       {
         path: "Z10e9A9f3",
-        element: <TabContainer id="3" sections={sectionsZ10e9A9f3} />,
+        element: <TabContainer id="3" sections={sectionsZertifikatAnwendungsfall} />,
         //define loader, in the element use useLoadedData() to access the return value
         //loader:
         //define action,lazy
