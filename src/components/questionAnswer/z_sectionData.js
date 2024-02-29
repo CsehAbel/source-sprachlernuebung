@@ -84,11 +84,7 @@ const sectionsZertifikatserneuerung = [
       },
       { s: "auszufüllen", t: "töltse ki", pos: "verb" },
     ],
-    tags: [
-      "Anlegen",
-      "Benachrichtigungsthema",
-      "Eingabefelder",
-    ],
+    tags: ["Anlegen", "Benachrichtigungsthema", "Eingabefelder"],
   },
   {
     s: "Aus den Eingabefeldern gewonnene Werte werden bei jeder Auslösung als Argumente an die verknüpfte Methode übergeben.",
@@ -268,27 +264,47 @@ const sectionsZertifikatAnwendungsfall = [
     tags: ["Ausführung", "Modul", "Zeitintervall", "Abfragen", "Anpassung"],
   },
   {
-    s: "Der Zeitpunkt der letzten Ausführung wird gespeichert, um das Zeitfenster für die nächste Abfrage zu bestimmen.",
-    t: "Az utolsó végrehajtás időpontja mentésre kerül, hogy meghatározza a következő lekérdezés időablakát.",
+    s: "Die Ausführungszeit wird bei jeder Ausführung gespeichert, so dass der Kontext der Ausführung später auf die letzte Ausführungszeit zugreifen kann und somit das Zeitfenster für die Abfrage bestimmen kann.",
+    t: "A végrehajtás ideje minden egyes végrehajtáskor mentésre kerül, így a végrehajtás kontextusa később hozzáférhet az utolsó végrehajtás idejéhez, és ezáltal meghatározhatja az lekérdezés időablakát.",
     vocabulary: [
       {
-        s: "Der Zeitpunkt der letzten Ausführung",
-        t: "Az utolsó végrehajtás időpontja",
-        pos: "article, noun, article, adjective, noun",
+        s: "Die Ausführungszeit",
+        t: "A végrehajtás ideje",
+        pos: "article, noun",
       },
-      { s: "wird gespeichert", t: "mentésre kerül", pos: "verb" },
+      { s: "wird ... gespeichert", t: "mentésre kerül", pos: "verb" },
       {
-        s: "um das Zeitfenster zu bestimmen",
-        t: "hogy meghatározza az időablakát",
-        pos: "conjunction, article, noun, verb",
+        s: "bei jeder Ausführung",
+        t: "minden egyes végrehajtáskor",
+        pos: "preposition, noun",
       },
+      { s: "so dass", t: "így", pos: "conjunction" },
       {
-        s: "für die nächste Abfrage",
-        t: "a következő lekérdezés",
-        pos: "preposition, article, adjective, noun",
+        s: "der Kontext der Ausführung",
+        t: "a végrehajtás kontextusa",
+        pos: "article, noun, noun",
+      },
+      { s: "später", t: "később", pos: "adverb" },
+      {
+        s: "auf die letzte Ausführungszeit zugreifen kann",
+        t: "hozzáférhet az utolsó végrehajtás idejéhez",
+        pos: "verb, article, noun",
+      },
+      { s: "und somit", t: "és ezáltal", pos: "conjunction" },
+      {
+        s: "das Zeitfenster für die Abfrage bestimmen kann",
+        t: "meghatározhatja az lekérdezés időablakát",
+        pos: "article, noun, preposition, noun, verb",
       },
     ],
-    tags: ["Speicherung", "Ausführungszeit", "Zeitfenster", "Abfrage"],
+    tags: [
+      "Ausführungszeit",
+      "Speicherung",
+      "Kontext",
+      "Zugriff",
+      "Zeitfenster",
+      "Abfrage",
+    ],
   },
   {
     s: "Das Zeitfenster der Abfrage verschiebt sich bei jeder Ausführung. Die linke Kante des Zeitfensters basiert auf der Zeit der letzten Ausführung, während die rechte Kante entspricht dem Zeitpunkt der aktuellen Ausführung plus Vorlaufzeit.",
@@ -326,7 +342,7 @@ const sectionsZertifikatAnwendungsfall = [
     tags: ["Zeitfenster", "Verschiebung", "Ausführung", "Kanten"],
   },
   {
-    s: "Die linke Kante des aktuellen Zeitfensters (das Zeitfenster der aktuellen Ausführung) ist identisch mit der rechten Kante des letzten Zeitfensters (Zeitfenster der vorherigen Abfrage). Dies stellt sicher, dass Benutzer aktuelle und relevante Informationen ohne Wiederholungen erhalten.",
+    s: "Die linke Kante des aktuellen Zeitfensters (das Zeitfenster der aktuellen Ausführung) ist identisch mit der rechten Kante des vorherigen Zeitfensters (Zeitfenster der vorherigen Abfrage). Dies stellt sicher, dass Benutzer aktuelle und relevante Informationen ohne Wiederholungen erhalten.",
     t: "Az aktuális időablak bal oldala (a jelenlegi végrehajtás időablaka) megegyezik az előző időablak jobb oldalával (az előző lekérdezés időablakával). Ez biztosítja, hogy a felhasználók aktuális és releváns információkat kapjanak ismétlések nélkül.",
     vocabulary: [
       {
