@@ -9,20 +9,29 @@ interface ComparisonResultProps{
 const ComparisonResult = ({ userInput, germanText }: ComparisonResultProps) => {
   function renderComparison() {
     const matches = compare(germanText, userInput);
-    const words = germanText.split(/\s+/);
+    const regex = /(\p{Letter}+|[\s:\.,-]+)/gu;
+    const tokens: string[] = germanText.match(regex) || [];
     const color1 = "green";
     const color2 = "red";
-    return words.map((word, index) => {
+    return tokens.map((token, index) => {
       const style = {
         color: matches[index] === 1 ? color1 : color2,
         "text-shadow": "1px 1px green",
       };
-      return (
-        <span key={index} style={style}>
-          {word}
-        </span>
-      );
-    });
+      const isWord = /\w+/.test(token);
+      const isSep = /[\s:\.,-]+/.test(token);
+      if (isWord)
+        return (
+          <span key={index} style={style}>
+            {token}
+          </span>)
+      else if (isSep) {
+        return (
+          <span key={index} style={style}>
+            {token.trim()}
+          </span>)
+      }
+    }) 
   }
 
   return (

@@ -1,20 +1,33 @@
 const sectionT_1 = [
   {
-    s: "Was waren die Unterschiede zwischen diesem und der ISMS-Sicherheitsvorfälle-Reporting?",
-    t: "Mik voltak a különbségek e között és az ISMS-Biztonsági események jelentése között?",
+    s: "Was waren die Unterschiede zwischen dem Zertifikats-Erneuerungserinnerung-Notification-Module und der ISMS-Sicherheitsvorfälle-Reporting?",
+    t: "Mik voltak a különbségek a tanúsítvány-megújítási emlékeztető értesítési modul és az ISMS biztonsági incidensek jelentése között?",
     vocabulary: [
       {
         s: "Was waren die Unterschiede",
         t: "Mik voltak a különbségek",
         pos: "pronoun, verb, article, noun",
       },
+      { s: "zwischen", t: "között", pos: "preposition" },
       {
-        s: "zwischen diesem und der ISMS-Sicherheitsvorfälle-Reporting",
-        t: "e között és az ISMS-Biztonsági események jelentése között",
-        pos: "preposition, pronoun, conjunction, article, noun",
+        s: "dem Zertifikats-Erneuerungserinnerung-Notification-Module",
+        t: "a tanúsítvány-megújítási emlékeztető értesítési modul",
+        pos: "article, compound noun",
+      },
+      { s: "und", t: "és", pos: "conjunction" },
+      {
+        s: "der ISMS-Sicherheitsvorfälle-Reporting",
+        t: "az ISMS biztonsági incidensek jelentése",
+        pos: "article, compound noun",
       },
     ],
-    tags: ["Unterschiede", "ISMS-Reporting", "Sicherheitsvorfälle"],
+    tags: [
+      "Zertifikats-Erneuerung",
+      "Notification-Module",
+      "ISMS",
+      "Sicherheitsvorfälle",
+      "Reporting",
+    ],
   },
   {
     s: "Unterschied: Empfänger",
@@ -120,29 +133,38 @@ const sectionT_2 = [
     tags: ["Unterschied", "Scheduling"],
   },
   {
-    s: "Zertifikatserneurung-NotificationModul: Die Einplanung war eingeschränkt. Man konnte nur den Wochentag angeben und dann die Uhrzeit.",
-    t: "Zertifikatserneurung-NotificationModul: Az ütemezés korlátozott volt. Csak a hét napját lehetett megadni, majd az időpontot.",
+    s: "Zertifikats-Erneurungs-Erinnerung-Notification-Module: Die Terminplanung von Vorgängen war hier stark eingeschränkt. Man konnte nur den Wochentag und dann die Uhrzeit angeben.",
+    t: "Tanúsítvány-megújítás-értesítési modul: Az események ütemezése itt nagyon korlátozott volt. Csak a hét napját és az időpontot lehetett megadni.",
     vocabulary: [
       {
-        s: "Zertifikatserneurung-NotificationModul",
-        t: "Zertifikatserneurung-NotificationModul",
-        pos: "noun",
+        s: "Zertifikats-Erneurungs-Erinnerung-Notification-Module",
+        t: "Tanúsítvány-megújítás-értesítési modul",
+        pos: "compound noun",
       },
       {
-        s: "Die Einplanung war eingeschränkt",
-        t: "Az ütemezés korlátozott volt",
-        pos: "article, noun, verb, adjective",
+        s: "Die Terminplanung von Vorgängen",
+        t: "Az események ütemezése",
+        pos: "article, noun, preposition, noun",
       },
       {
-        s: "Man konnte nur den Wochentag angeben und dann die Uhrzeit",
-        t: "Csak a hét napját lehetett megadni, majd az időpontot",
-        pos: "pronoun, verb, adverb, article, noun, verb, conjunction, then, article, noun",
+        s: "war hier stark eingeschränkt",
+        t: "itt nagyon korlátozott volt",
+        pos: "verb, adverb, adjective",
+      },
+      { s: "Man konnte nur", t: "Csak", pos: "pronoun, verb, adverb" },
+      {
+        s: "den Wochentag und dann die Uhrzeit",
+        t: "a hét napját és az időpontot",
+        pos: "article, noun, conjunction, article, noun",
       },
     ],
     tags: [
       "Zertifikatserneuerung",
-      "NotificationModul",
-      "Scheduling",
+      "Erinnerung",
+      "Notification",
+      "Modul",
+      "Terminplanung",
+      "Einschränkung",
       "Wochentag",
       "Uhrzeit",
     ],
@@ -223,4 +245,4 @@ const sectionT_3 = [
   },
 ];
 
-export {sectionT_1,sectionT_2,sectionT_3};
+export { sectionT_1, sectionT_2, sectionT_3 };
