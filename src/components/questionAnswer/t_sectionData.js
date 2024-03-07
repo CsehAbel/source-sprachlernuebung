@@ -170,16 +170,16 @@ const sectionT_2 = [
     ],
   },
   {
-    s: "ISMS-Reporting: In dem anderen Fall konnte man viel flexibler den zeitlichen Ablauf der Benachrichtigung bestimmen. Innerhalb des Kron-Moduls konnte man ein Cron-Expression mit einem Groovy-Skript verknüpfen.",
+    s: "ISMS-Sicherheitsvorfälle-Reporting: In diesem Fall konnte man viel flexibler den zeitlichen Ablauf der Benachrichtigung bestimmen. Innerhalb des Kron-Moduls konnte man ein Cron-Expression mit einem Groovy-Skript verknüpfen.",
     t: "ISMS-Reporting: Abban az esetben sokkal rugalmasabban lehetett meghatározni az értesítés időbeli menetét. A Kron modulon belül egy Cron kifejezést lehetett egy Groovy szkripttel összekapcsolni.",
     vocabulary: [
       {
-        s: "ISMS-Reporting",
+        s: "ISMS-Sicherheitsvorfälle-Reporting",
         t: "ISMS-Reporting",
         pos: "noun",
       },
       {
-        s: "In dem anderen Fall konnte man viel flexibler den zeitlichen Ablauf der Benachrichtigung bestimmen",
+        s: "In diesem Fall konnte man viel flexibler den zeitlichen Ablauf der Benachrichtigung bestimmen",
         t: "Abban az esetben sokkal rugalmasabban lehetett meghatározni az értesítés időbeli menetét",
         pos: "preposition, article, adjective, noun, verb, adverb, adjective, article, adjective, noun, verb",
       },
