@@ -210,7 +210,7 @@ const sectionT_3 = [
     tags: ["Unterschied", "Bauteilen"],
   },
   {
-    s: "ISMS-Reporting: Zwei verschiedenen Templating-Systems kamen zum Einsatz. Für die E-Mail und für den Anhang. Ein Report bestand aus einer JAR-Datei und einem Namen und ein Eingabefeld für das Hochladen von Excel-Dateien, die dann später als E-Mail-Anhang dienen.",
+    s: "ISMS-Reporting: Zwei verschiedenen Templating-Systems kamen zum Einsatz. Für die E-Mail und für den Anhang. Ein Report besteht aus einer JAR-Datei und einem Namen und einem Eingabefeld für das Hochladen von Excel-Dateien, die dann später als E-Mail-Anhang dienen.",
     t: "ISMS-Reporting: Két különböző sablonrendszert használtak. Az e-mailhez és a csatolmányhoz. Egy jelentés egy JAR-fájlból, egy névből és egy beviteli mezőből állt az Excel-fájlok feltöltéséhez, amelyek később e-mail csatolmányként szolgáltak.",
     vocabulary: [
       {
@@ -229,7 +229,7 @@ const sectionT_3 = [
         pos: "preposition, article, noun, conjunction, preposition, article, noun",
       },
       {
-        s: "Ein Report bestand aus einer JAR-Datei und einem Namen und ein Eingabefeld für das Hochladen von Excel-Dateien, die dann später als E-Mail-Anhang dienen",
+        s: "Ein Report besteht aus einer JAR-Datei und einem Namen und ein Eingabefeld für das Hochladen von Excel-Dateien, die dann später als E-Mail-Anhang dienen",
         t: "Egy jelentés egy JAR-fájlból, egy névből és egy beviteli mezőből állt az Excel-fájlok feltöltéséhez, amelyek később e-mail csatolmányként szolgáltak",
         pos: "article, noun, verb, preposition, article, noun, conjunction, article, noun, conjunction, article, noun, preposition, article, noun, preposition, noun, article, then, adverb, preposition, article, noun",
       },
