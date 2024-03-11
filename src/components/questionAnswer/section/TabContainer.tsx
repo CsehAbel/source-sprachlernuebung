@@ -44,7 +44,7 @@ const TabContainer = ({ id, sections } : TabContainerProps) => {
             />
           );
         } else {
-          throw TypeError(`${JSON.stringify(section)}Section doesn't conform to the interface in type.ts`)
+          throw TypeError(`${JSON.stringify(section)}Section doesn't conform to the SentenceObject interface in type.ts`)
         }
         
       })}
