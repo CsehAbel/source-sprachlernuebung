@@ -58,6 +58,15 @@ const Root = ({}) => {
         >
           sectionT_3
         </NavLink>
+        |
+        <NavLink
+          to="sectionLinux"
+          className={({ isActive, isPending }) =>
+            isPending ? "pending" : isActive ? "active" : ""
+          }
+        >
+          sectionLinux
+        </NavLink>
       </nav>
       <Outlet />
     </div>

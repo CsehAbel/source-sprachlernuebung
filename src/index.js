@@ -19,6 +19,7 @@ import {
   sectionT_2,
   sectionT_3,
 } from "./components/questionAnswer/t_sectionData";
+import { sectionsLinux } from "./components/questionAnswer/linux_sectionData";
 
 const router = createBrowserRouter([
   {
@@ -42,7 +43,9 @@ const router = createBrowserRouter([
       },
       {
         path: "Z10e9A9f3",
-        element: <TabContainer id="3" sections={sectionsZertifikatAnwendungsfall} />,
+        element: (
+          <TabContainer id="3" sections={sectionsZertifikatAnwendungsfall} />
+        ),
         //define loader, in the element use useLoadedData() to access the return value
         //loader:
         //define action,lazy
@@ -64,6 +67,13 @@ const router = createBrowserRouter([
       {
         path: "sectionT_3",
         element: <TabContainer id="6" sections={sectionT_3} />,
+        //define loader, in the element use useLoadedData() to access the return value
+        //loader:
+        //define action,lazy
+      },
+      {
+        path: "sectionLinux",
+        element: <TabContainer id="7" sections={sectionsLinux} />,
         //define loader, in the element use useLoadedData() to access the return value
         //loader:
         //define action,lazy
