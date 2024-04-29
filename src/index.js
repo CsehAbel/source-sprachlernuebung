@@ -21,6 +21,9 @@ import {
 } from "./components/questionAnswer/t_sectionData";
 import { sectionsLinux } from "./components/questionAnswer/linux_sectionData";
 
+import {TranscriptionProvider} from "./components/transcription/TranscriptionProvider";
+import InstanceComponent from "./components/transcription/InstanceComponent";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -75,6 +78,13 @@ const router = createBrowserRouter([
       {
         path: "sectionLinux",
         element: <TabContainer id="7" sections={sectionsLinux} />,
+        //define loader, in the element use useLoadedData() to access the return value
+        //loader:
+        //define action,lazy
+      },
+      {
+        path: "transcription",
+        element: <TranscriptionProvider><InstanceComponent></InstanceComponent></TranscriptionProvider>,
         //define loader, in the element use useLoadedData() to access the return value
         //loader:
         //define action,lazy

@@ -107,6 +107,15 @@ const Root = ({ signOut, user }: WithAuthenticatorProps) => {
         >
           sectionLinux
         </NavLink>
+        |
+        <NavLink
+          to="transcription"
+          className={({ isActive, isPending }) =>
+            isPending ? "pending" : isActive ? "active" : ""
+          }
+        >
+          transcription
+        </NavLink>
       </nav>
       <Outlet />
     </div>
