@@ -25,8 +25,9 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <Root />,
-    // Gibt es einen Weg, die Kinderobjekte innerhalb des elements zu packen, oder muss man hier die ganze Hierarchie angeben?
-    // Es gibt noch ein Beispiel, was ineinander schachtelte Route-Objekte anzeigt, aber die Objekte dann sollten die grundlegenden Eigenschaften path, element, loader, action, lazy definieren und dann jedes element-Eigenschaft von dieser Routes, can contain a functional component that has a return method that renders HTML. Aber diese Route-Objekte können nicht in einer separaten Datei geschrieben werden. Und auch ist wichtig zu betonen, dass die element-Eigenschaften über keine Route-Kinder verfügen können. Die Kinderelemente müssen immer innerhalb eines Route-Objektes angegeben werden.
+    // Gibt es einen Weg, die Kinderobjekte innerhalb des React.FC Root zu packen? Oder muss man HIER die ganze Hierarchie angeben? Du kannst kein Route-Objekte in React.FC Root reintun, sie müssen hier angegeben werden.
+    // Es gibt ein Beispiel, was ineinander schachtelte Route-Objekte anzeigt, aber die Objekte dann sollten die grundlegenden Eigenschaften path, element, loader, action, lazy definieren und dann jedes element-Eigenschaft von dieser Route-Objekte, kann ein React.FC beinhalten dass einen Rückgabewert hat der HTML rendert.
+    //Aber diese Route-Objekte können nicht in einer separaten Datei geschrieben werden. Und auch ist wichtig zu betonen, dass die element-Eigenschaften über keine children verfügen können. Die children müssen immer innerhalb eines Route-Objektes als Eigenschaft angegeben werden.
     children: [
       {
         path: "contact",
