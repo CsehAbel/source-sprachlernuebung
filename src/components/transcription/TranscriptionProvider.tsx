@@ -1,5 +1,4 @@
 import React, { FC, createContext, useState, useRef, useEffect } from 'react';
-import{ Transcription }from './Transcription';
 import blobToArray  from './util'
 
 interface WordDetail {
@@ -26,6 +25,8 @@ interface TranscriptionContextType {
   onStopRecordAudio: () => void;
   onSendAudio: () => void;
   onClearAudio: () => void;
+  recording: boolean;
+  loading: boolean;
   transcriptionResponse: TranscriptionResponse | null;
   audioURL: string | null;
 }
@@ -42,8 +43,9 @@ const TranscriptionProvider: FC<TranscriptionProviderProps> = ({ children }) => 
     const [transcriptionResponse, setTranscriptionResponse] = useState<TranscriptionResponse | null>(null);
     const [audioChunks, setAudioChunks] = useState<BlobPart[]>([]);
     const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-
+    const [recording, setRecording] = useState(false);
     const [audioUrl, setAudioUrl] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false); // New state for loading spinner
 
 
     useEffect(() => {
@@ -76,17 +78,28 @@ const TranscriptionProvider: FC<TranscriptionProviderProps> = ({ children }) => 
       } catch (error) {
         console.error('Error accessing microphone:', error);
       }
+      setRecording(true);
     };
 
     const onStopRecordAudio = () => {
+      // Stop the MediaRecorder
       mediaRecorderRef.current?.stop();
+      // Stop the MediaStream tracks
+      const stream = mediaRecorderRef.current?.stream;
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+      }
+      setRecording(false);
     };
 
     const onClearAudio = () => {
       setAudioChunks([]);
+      setAudioUrl(null);
+      setTranscriptionResponse(null);
     };
 
-    const onSendAudio = () => {
+    const onSendAudio = async () => {
+      setLoading(true); // Show loading spinner
       const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
       blobToArray(audioBlob).then(byteArray => {
         // Now you can use this byteArray to send in a POST request or other operations
@@ -108,10 +121,10 @@ const TranscriptionProvider: FC<TranscriptionProviderProps> = ({ children }) => 
           console.error('Error during transcription:', error);
           setTranscriptionResponse({ error: 'Failed to transcribe audio.' });
         });
-
       }).catch(error => {
           console.error(error);
       });
+      setLoading(false); // Hide loading spinner
     };
 
     return (
@@ -121,6 +134,8 @@ const TranscriptionProvider: FC<TranscriptionProviderProps> = ({ children }) => 
           onStopRecordAudio,
           onSendAudio,
           onClearAudio,
+          recording,
+          loading,
           transcriptionResponse,
           audioURL: audioUrl,
         }}

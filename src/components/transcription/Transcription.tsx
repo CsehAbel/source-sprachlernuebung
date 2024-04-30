@@ -1,29 +1,40 @@
 
-import React, { FC, useEffect, useState } from 'react';
+import React from 'react';
 import { TranscriptionContextType } from './TranscriptionProvider';
+//import styles
+import './Transcription.css';
+import { TranscriptionContext } from './TranscriptionProvider';
+import LoadSpinner from './LoadSpinner';
 
 
-const Transcription: FC<TranscriptionContextType> = ({ onStartRecordAudio,onStopRecordAudio,onSendAudio,onClearAudio, transcriptionResponse, audioURL}) => {
+const Transcription: React.FC = () => {
+    const context : TranscriptionContextType =
+        React.useContext(TranscriptionContext)!;
 
-  return (
-    <div>
-      <button onClick={onStartRecordAudio}>Start Record Audio</button>
-      <button onClick={onStopRecordAudio}>Stop Record Audio</button>
-      <button onClick={onClearAudio}>Clear Recorded Audio</button>
-      <button onClick={onSendAudio}>Send Audio</button>
-      {transcriptionResponse!== null && (
-        <div>
-          {/* Render the response */}
-          {transcriptionResponse.transcript?.text}
-        </div>
-      )}
-      {audioURL && (
-                <audio controls src={audioURL}>
+    return (
+        <div className="audio-recorder">
+            <div className="controls">
+                <button className={`btn-start-record ${context.recording ? 'recording' : ''}`} onClick={context.onStartRecordAudio}>{context.recording ? 'Recording...' : 'Start Record Audio'}</button>
+                <button className="btn-stop-record" onClick={context.onStopRecordAudio}>Stop Record Audio</button>
+                <button className="btn-clear-record" onClick={context.onClearAudio}>Clear Recorded Audio</button>
+                <button className="btn-send-audio" onClick={context.onSendAudio}>Send Audio</button>
+            </div>
+            {context.audioURL && (
+                <audio className='audio-player' controls src={context.audioURL}>
                     Your browser does not support the audio element.
                 </audio>
             )}
-    </div>
-  );
+            {context.loading && (
+                <div className="loading-spinner">Loading...</div> // Simple text or add a spinner GIF/CSS animation here
+            )}
+            {context.transcriptionResponse!== null && (
+                <div className='response-container'>
+                {/* Render the response */}
+                {context.transcriptionResponse.transcript?.text}
+                </div>
+            )}
+        </div>
+    );
 };
 
 export {Transcription};
