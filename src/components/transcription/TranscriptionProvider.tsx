@@ -101,9 +101,8 @@ const TranscriptionProvider: FC<TranscriptionProviderProps> = ({ children }) => 
     const onSendAudio = async () => {
       setLoading(true); // Show loading spinner
       const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
-      blobToArray(audioBlob).then(byteArray => {
+      await blobToArray(audioBlob).then(byteArray => {
         // Now you can use this byteArray to send in a POST request or other operations
-    
         const transcriptionEndpoint = 'https://speech-recognition-winter-bush-c044.abel-7910.workers.dev/';
         fetch(transcriptionEndpoint, {
           method: 'POST',
@@ -116,15 +115,17 @@ const TranscriptionProvider: FC<TranscriptionProviderProps> = ({ children }) => 
         .then((response) => response.json())
         .then((data) => {
           setTranscriptionResponse({transcript: data});
+          setLoading(false); // Hide loading spinner
         })
         .catch((error) => {
           console.error('Error during transcription:', error);
           setTranscriptionResponse({ error: 'Failed to transcribe audio.' });
+          setLoading(false); // Hide loading spinner
         });
       }).catch(error => {
           console.error(error);
       });
-      setLoading(false); // Hide loading spinner
+      
     };
 
     return (
