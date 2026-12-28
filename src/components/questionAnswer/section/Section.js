@@ -6,7 +6,7 @@ import { Card } from 'react-bootstrap';
 import './Section.css'
 import ComparisonResult from './ComparisonResult'
 
-function Section ({ id,germanText, thaiText, vocabulary }) {
+function Section ({ id,germanText, foreignLanguageText, vocabulary }) {
     const [userInput, setUserInput] = React.useState('');
     const [showResult, setShowResult] = useState(false);
 
@@ -24,7 +24,7 @@ function Section ({ id,germanText, thaiText, vocabulary }) {
     return (
         <Card>
             <p className="germanText">{germanText}</p>
-            <p className="foreignText">{thaiText}</p>
+            <p className="foreignText">{foreignLanguageText}</p>
             <hr />
             <div className="cardVocabulary">
             {vocabulary.map((vocab, index) => (

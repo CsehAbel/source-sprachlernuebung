@@ -32,7 +32,7 @@ function CollapseButton ({ vocab,index }) {
             >
                 <Collapse in={open}>
                     <div id={`collapse-text-${index}`}>
-                        {vocab.thai}
+                        {vocab.foreignLanguage}
                         ({vocab.german})
                     </div>
                 </Collapse>

@@ -8,7 +8,7 @@ const TabContainer = ({ sections }) => {
                 <Section
                     key={index}
                     germanText={section.germanText}
-                    thaiText={section.thaiText}
+                    foreignLanguageText={section.foreignLanguageText}
                     vocabulary={section.vocabulary}
                 />
             ))}
