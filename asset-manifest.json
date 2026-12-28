@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/DEIN_REPO/static/css/main.088b7b0f.css",
-    "main.js": "/DEIN_REPO/static/js/main.dd756461.js",
-    "static/js/787.a00ba015.chunk.js": "/DEIN_REPO/static/js/787.a00ba015.chunk.js",
-    "index.html": "/DEIN_REPO/index.html",
-    "main.088b7b0f.css.map": "/DEIN_REPO/static/css/main.088b7b0f.css.map",
-    "main.dd756461.js.map": "/DEIN_REPO/static/js/main.dd756461.js.map",
-    "787.a00ba015.chunk.js.map": "/DEIN_REPO/static/js/787.a00ba015.chunk.js.map"
+    "main.css": "/source-sprachlernuebung/static/css/main.088b7b0f.css",
+    "main.js": "/source-sprachlernuebung/static/js/main.7879d52c.js",
+    "static/js/787.a00ba015.chunk.js": "/source-sprachlernuebung/static/js/787.a00ba015.chunk.js",
+    "index.html": "/source-sprachlernuebung/index.html",
+    "main.088b7b0f.css.map": "/source-sprachlernuebung/static/css/main.088b7b0f.css.map",
+    "main.7879d52c.js.map": "/source-sprachlernuebung/static/js/main.7879d52c.js.map",
+    "787.a00ba015.chunk.js.map": "/source-sprachlernuebung/static/js/787.a00ba015.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.088b7b0f.css",
-    "static/js/main.dd756461.js"
+    "static/js/main.7879d52c.js"
   ]
 }
