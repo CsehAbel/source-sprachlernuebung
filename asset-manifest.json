@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/sprachlernuebung/static/css/main.088b7b0f.css",
+    "main.js": "/sprachlernuebung/static/js/main.9cb1cd12.js",
+    "static/js/787.a00ba015.chunk.js": "/sprachlernuebung/static/js/787.a00ba015.chunk.js",
+    "index.html": "/sprachlernuebung/index.html",
+    "main.088b7b0f.css.map": "/sprachlernuebung/static/css/main.088b7b0f.css.map",
+    "main.9cb1cd12.js.map": "/sprachlernuebung/static/js/main.9cb1cd12.js.map",
+    "787.a00ba015.chunk.js.map": "/sprachlernuebung/static/js/787.a00ba015.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.088b7b0f.css",
+    "static/js/main.9cb1cd12.js"
+  ]
+}
